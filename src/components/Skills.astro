@@ -1,0 +1,565 @@
+---
+import { projects } from '../data/projects';
+const groups = [
+  {
+    number: '01',
+    name: 'Interfaces',
+    slug: 'hexari',
+    description:
+      'Interactive board analysis, game tracking and streamed AI coaching built around a shared state model.',
+    skills: [
+      'React',
+      'TypeScript',
+      'Vite',
+      'PixiJS',
+      'SVG',
+      'CSS',
+      'Node.js',
+      'Supabase',
+      'PostgreSQL',
+      'Gemini API',
+      'Groq API',
+      'Server-Sent Events',
+      'localStorage',
+      'Vitest',
+      'ESLint',
+      'Prettier',
+      'GitHub Actions',
+      'Vercel',
+      'Railway',
+    ],
+  },
+  {
+    number: '02',
+    name: 'Systems',
+    slug: 'forge',
+    description:
+      'A two-player game with authoritative real-time multiplayer, reconnection and bot play.',
+    skills: [
+      'React',
+      'TypeScript',
+      'Vite',
+      'PixiJS',
+      'Node.js',
+      'WebSockets',
+      'Supabase',
+      'PostgreSQL',
+      'Vitest',
+      'GitHub Actions',
+      'Vercel',
+      'Railway',
+    ],
+  },
+  {
+    number: '03',
+    name: 'Data & delivery',
+    slug: 'ownstall',
+    description:
+      'Tenant-isolated GraphQL commerce with PostgreSQL row-level security, Redis workers and Stripe webhooks.',
+    skills: [
+      'Go',
+      'Chi',
+      'gqlgen',
+      'GraphQL',
+      'SQL',
+      'PostgreSQL',
+      'pgx',
+      'Redis',
+      'React',
+      'TypeScript',
+      'Apollo Client',
+      'React Router',
+      'Tailwind CSS',
+      'Zustand',
+      'React Hook Form',
+      'Zod',
+      'Recharts',
+      'React Native',
+      'Expo',
+      'React Navigation',
+      'AsyncStorage',
+      'Expo Notifications',
+      'JWT',
+      'Stripe',
+      'Stripe Connect',
+      'Cloudinary',
+      'Resend',
+      'Groq API',
+      'OpenTelemetry',
+      'Prometheus',
+      'Sentry',
+      'Zap',
+      'Docker',
+      'Docker Compose',
+      'GitHub Actions',
+      'Playwright',
+      'Jest',
+      'React Testing Library',
+    ],
+  },
+  {
+    number: '04',
+    name: 'Reservation platforms',
+    slug: 'docket',
+    description:
+      'Conflict-safe resource reservations with role-based access, typed validation and relational persistence.',
+    skills: [
+      'Next.js',
+      'React',
+      'TypeScript',
+      'Node.js',
+      'Tailwind CSS',
+      'shadcn/ui',
+      'React Hook Form',
+      'Zod',
+      'Auth.js',
+      'Prisma',
+      'PostgreSQL',
+      'Docker',
+    ],
+  },
+  {
+    number: '05',
+    name: 'Enterprise logistics',
+    slug: 'globaltrade-logistics',
+    description:
+      'Shipment and inventory workflows with enterprise services, operational telemetry and audit records.',
+    skills: [
+      'Java',
+      'Jakarta EE',
+      'EJB',
+      'JPA',
+      'JAX-RS',
+      'Jakarta Validation',
+      'Payara',
+      'MySQL',
+      'Maven',
+      'HTML',
+      'CSS',
+      'JavaScript',
+      'JUnit',
+      'AssertJ',
+      'Arquillian',
+    ],
+  },
+  {
+    number: '06',
+    name: 'Enterprise commerce',
+    slug: 'techmart',
+    description:
+      'Modular commerce services with messaging, persistence and an enterprise application deployment.',
+    skills: [
+      'Java',
+      'Jakarta EE',
+      'EJB',
+      'JPA',
+      'JAX-RS',
+      'REST',
+      'JMS',
+      'Payara',
+      'PostgreSQL',
+      'MySQL',
+      'Maven',
+      'Docker',
+      'JUnit',
+      'Mockito',
+      'Arquillian',
+      'REST Assured',
+    ],
+  },
+  {
+    number: '07',
+    name: 'Mobile commerce',
+    slug: 'microstores-mobile',
+    description:
+      'A mobile storefront with product discovery, cart validation and persistent local sessions.',
+    skills: [
+      'React Native',
+      'Expo',
+      'TypeScript',
+      'React Navigation',
+      'React Context',
+      'AsyncStorage',
+      'Axios',
+    ],
+  },
+  {
+    number: '08',
+    name: 'Interactive portfolios',
+    slug: 'personal-portfolio',
+    description:
+      'A static portfolio combining accessible project pages with interactive, responsive 3D previews.',
+    skills: [
+      'Astro',
+      'React',
+      'TypeScript',
+      'Three.js',
+      'React Three Fiber',
+      'HTML',
+      'CSS',
+      'Vite',
+      'Git',
+    ],
+  },
+];
+const projectTitles = new Map(projects.map((project) => [project.slug, project.title]));
+---
+
+<section class="skills-section" id="skills" aria-labelledby="skills-title">
+  <div class="skills-wrap">
+    <div class="skills-intro">
+      <div>
+        <p class="eyebrow">
+          <span class="eyebrow-mark"></span> What I work with
+        </p>
+        <h2 id="skills-title">
+          Across the stack<span class="period">.</span>
+        </h2>
+      </div>
+    </div>
+    <div class="skill-list" id="skill-list">
+      {groups.map((group) => (
+        <details class="skill-group">
+          <summary>
+            <span class="group-number">{group.number}</span>
+            <span class="group-name">{group.name}</span>
+            <span class="group-control" aria-hidden="true"></span>
+          </summary>
+          <div class="group-content">
+            <div class="group-copy">
+              <p>{group.description}</p>
+              <a href={`${import.meta.env.BASE_URL}projects/${group.slug}/`}>
+                See {projectTitles.get(group.slug) ?? group.slug}
+              </a>
+            </div>
+            <ul class="technology-list" aria-label={`${group.name} technologies`}>
+              {group.skills.map((skill) => (
+                <li>{skill}</li>
+              ))}
+            </ul>
+          </div>
+        </details>
+      ))}
+    </div>
+    <button
+      class="skills-more"
+      type="button"
+      aria-label="See more project skills"
+      aria-controls="skill-list"
+      aria-expanded="false"
+      hidden
+    >
+      See more
+    </button>
+  </div>
+</section>
+
+<script>
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  document.querySelectorAll<HTMLDetailsElement>('.skill-group').forEach((details) => {
+    const summary = details.querySelector('summary');
+    const content = details.querySelector<HTMLElement>('.group-content');
+    if (!summary || !content) return;
+
+    let animation: Animation | null = null;
+    let targetOpen = details.open;
+
+    const clearAnimation = () => {
+      content.style.removeProperty('overflow');
+      content.style.removeProperty('box-sizing');
+      content.inert = false;
+      animation = null;
+    };
+
+    const setOpen = (open: boolean) => {
+      if (targetOpen === open) return;
+      const startHeight = details.open ? content.getBoundingClientRect().height : 0;
+      const startOpacity = animation
+        ? Number(getComputedStyle(content).opacity)
+        : details.open
+          ? 1
+          : 0;
+      animation?.cancel();
+      targetOpen = open;
+
+      if (reducedMotion.matches) {
+        details.open = targetOpen;
+        clearAnimation();
+        return;
+      }
+
+      if (targetOpen) details.open = true;
+      content.inert = !targetOpen;
+      content.style.overflow = 'hidden';
+      content.style.boxSizing = 'border-box';
+      const endHeight = targetOpen ? content.getBoundingClientRect().height : 0;
+
+      animation = content.animate(
+        [
+          { height: `${startHeight}px`, opacity: startOpacity },
+          { height: `${endHeight}px`, opacity: targetOpen ? 1 : 0 },
+        ],
+        { duration: 420, easing: 'cubic-bezier(.22, 1, .36, 1)' },
+      );
+      animation.onfinish = () => {
+        details.open = targetOpen;
+        clearAnimation();
+      };
+    };
+
+    summary.addEventListener('click', (event) => {
+      event.preventDefault();
+      setOpen(!targetOpen);
+    });
+
+    reducedMotion.addEventListener('change', () => {
+      if (!reducedMotion.matches || !animation) return;
+      animation.cancel();
+      details.open = targetOpen;
+      clearAnimation();
+    });
+  });
+
+  const entries = Array.from(document.querySelectorAll<HTMLDetailsElement>('.skill-group'));
+  const more = document.querySelector<HTMLButtonElement>('.skills-more');
+  if (more && entries.length > 3) {
+    entries.slice(3).forEach((entry) => {
+      entry.hidden = true;
+    });
+    more.hidden = false;
+    more.addEventListener('click', () => {
+      const remaining = entries.slice(3);
+      remaining.forEach((entry, index) => {
+        entry.hidden = false;
+        if (!reducedMotion.matches)
+          entry.animate(
+            [
+              { opacity: 0, transform: 'translateY(12px)' },
+              { opacity: 1, transform: 'translateY(0)' },
+            ],
+            {
+              duration: 520,
+              delay: Math.min(index, 4) * 110,
+              easing: 'ease-out',
+              fill: 'backwards',
+            },
+          );
+      });
+      more.setAttribute('aria-expanded', 'true');
+      more.hidden = true;
+      remaining[0]?.querySelector<HTMLElement>('summary')?.focus({ preventScroll: true });
+    });
+  }
+</script>
+
+<style>
+  .skills-section {
+    --skill-muted: #4e5149;
+    background: #f1ede3;
+    color: #202321;
+    padding: 0 clamp(1.25rem, 4.8vw, 5rem) clamp(2rem, 4vw, 3rem);
+  }
+  .skills-wrap {
+    max-width: 1440px;
+    margin: 0 auto;
+  }
+  .section-meta {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    border-top: 1px solid #9c9c91;
+    padding-top: 1rem;
+    font: 600 0.66rem/1.4 monospace;
+    letter-spacing: 0.1em;
+  }
+  .skills-intro {
+    display: grid;
+    grid-template-columns: 1.25fr 0.75fr;
+    gap: clamp(2rem, 7vw, 8rem);
+    align-items: end;
+    padding: clamp(2rem, 4vw, 3rem) 0 clamp(2rem, 4vw, 3rem);
+  }
+  .eyebrow {
+    margin: 0 0 1rem;
+    font: 700 11px/1.4 var(--display);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+  h2 {
+    margin: 0;
+    font: 500 clamp(2.3rem, 3.5vw, 3.5rem)/1.08 var(--display, Georgia, serif);
+    letter-spacing: -0.04em;
+  }
+  .period {
+    color: #c6472d;
+  }
+  .skills-intro > p {
+    max-width: 32ch;
+    margin: 0;
+    font-size: clamp(1.05rem, 1.35vw, 1.35rem);
+    line-height: 1.55;
+  }
+  summary {
+    list-style: none;
+    display: grid;
+    grid-template-columns: minmax(3rem, 0.2fr) 1fr 3rem;
+    gap: 1rem;
+    align-items: center;
+    padding: 1.65rem 0;
+    cursor: pointer;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  summary:focus-visible,
+  a:focus-visible,
+  button:focus-visible {
+    outline: 2px solid #c6472d;
+    outline-offset: 5px;
+  }
+  .group-number {
+    font: 600 0.68rem/1.4 monospace;
+    letter-spacing: 0.06em;
+  }
+  .group-name {
+    font: 500 clamp(1.75rem, 3vw, 3.25rem)/1.05 var(--display, Georgia, serif);
+    letter-spacing: -0.035em;
+  }
+  .group-control {
+    position: relative;
+    justify-self: end;
+    width: 2.5rem;
+    height: 2.5rem;
+    border: 1px solid #85877d;
+    border-radius: 50%;
+    transition:
+      background 0.2s,
+      color 0.2s;
+  }
+  .group-control::before,
+  .group-control::after {
+    content: '';
+    position: absolute;
+    background: currentColor;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+  }
+  .group-control::before {
+    width: 0.8rem;
+    height: 1px;
+  }
+  .group-control::after {
+    width: 1px;
+    height: 0.8rem;
+    transition: transform 0.2s;
+  }
+  details[open] .group-control {
+    background: #202321;
+    color: #f1ede3;
+    border-color: #202321;
+  }
+  details[open] .group-control::after {
+    transform: translate(-50%, -50%) rotate(90deg);
+  }
+  .group-content {
+    margin-left: calc((100% - 5rem) / 6 + 1rem);
+    padding: 0 0 2.2rem;
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    gap: 1.5rem 3rem;
+  }
+  .group-copy {
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    gap: 1.25rem;
+  }
+  .group-content p {
+    margin: 0;
+    max-width: 34ch;
+    color: var(--skill-muted);
+    line-height: 1.55;
+  }
+  .technology-list {
+    display: flex;
+    flex-wrap: wrap;
+    align-content: start;
+    gap: 0.5rem;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .technology-list li {
+    border: 1px solid #a7a99c;
+    border-radius: 100px;
+    padding: 0.55rem 0.85rem;
+    font: 600 0.8rem/1.2 monospace;
+  }
+  .skill-group[hidden],
+  .skills-more[hidden] {
+    display: none;
+  }
+  .skills-more {
+    margin: 1rem 0 0 calc((100% - 5rem) / 6 + 1rem);
+    padding: 0.4rem 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font: 600 1rem/1.4 var(--display);
+    cursor: pointer;
+  }
+  .skills-more:hover {
+    color: var(--red);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  a {
+    justify-self: start;
+    color: inherit;
+    font-size: 0.82rem;
+    text-decoration: underline;
+    text-underline-offset: 0.3em;
+  }
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+  @media (max-width: 760px) {
+    .section-meta {
+      font-size: 0.57rem;
+    }
+    .skills-intro {
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+    .skills-intro > p {
+      margin-left: min(12%, 3rem);
+    }
+    summary {
+      grid-template-columns: 2rem 1fr 2.5rem;
+    }
+    .group-content {
+      margin-left: 3rem;
+      grid-template-columns: 1fr;
+      gap: 1.3rem;
+    }
+    .skills-more {
+      margin-left: 3rem;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .group-control,
+    .group-control::after {
+      transition: none;
+    }
+  }
+</style>
