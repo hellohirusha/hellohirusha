@@ -1,6 +1,12 @@
 import { Canvas, useFrame, useLoader, useThree, type ThreeEvent } from '@react-three/fiber';
 import { Component, Suspense, useEffect, useMemo, useRef, useState } from 'react';
-import type { ErrorInfo, PointerEvent as ReactPointerEvent, ReactNode, RefObject } from 'react';
+import type {
+  ErrorInfo,
+  PointerEvent as ReactPointerEvent,
+  ReactNode,
+  RefObject,
+  TouchEvent as ReactTouchEvent,
+} from 'react';
 import { DoubleSide, SRGBColorSpace, TextureLoader, type Group } from 'three';
 import { projects, type Project } from '../data/projects';
 import './Experience.css';
@@ -236,6 +242,8 @@ export default function Experience() {
   const [reduce, setReduce] = useState(false);
   const motion = useRef<Motion>({ x: 0, y: 0 });
   const requestFrame = useRef<(() => void) | null>(null);
+  const touchStart = useRef<{ x: number; y: number } | null>(null);
+  const suppressSelectionUntil = useRef(0);
   const active = previewProjects[selected];
   useEffect(() => {
     const media = matchMedia('(prefers-reduced-motion: reduce)');
@@ -266,12 +274,34 @@ export default function Experience() {
     setHover(false);
     requestFrame.current?.();
   }
+  function handleTouchStart(event: ReactTouchEvent<HTMLDivElement>) {
+    if (event.touches.length !== 1) {
+      touchStart.current = null;
+      return;
+    }
+    touchStart.current = { x: event.touches[0].clientX, y: event.touches[0].clientY };
+  }
+  function handleTouchEnd(event: ReactTouchEvent<HTMLDivElement>) {
+    const start = touchStart.current;
+    touchStart.current = null;
+    if (!start || event.changedTouches.length !== 1 || event.touches.length) return;
+    const dx = event.changedTouches[0].clientX - start.x;
+    const dy = event.changedTouches[0].clientY - start.y;
+    if (Math.abs(dx) < 45 || Math.abs(dx) <= Math.abs(dy) * 1.25) return;
+    suppressSelectionUntil.current = performance.now() + 400;
+    move(dx < 0 ? 1 : -1);
+  }
   return (
     <section className="project-explorer" aria-label="Selected project explorer">
       <div
         className={`project-explorer__stage${hover ? ' is-hovering' : ''}`}
         onPointerMove={pointerMove}
         onPointerLeave={pointerLeave}
+        onTouchStart={handleTouchStart}
+        onTouchEnd={handleTouchEnd}
+        onTouchCancel={() => {
+          touchStart.current = null;
+        }}
       >
         <div
           className={`project-explorer__fallback${ready ? ' is-hidden' : ''}`}
@@ -299,7 +329,9 @@ export default function Experience() {
                   reduce={reduce}
                   motion={motion}
                   requestFrame={requestFrame}
-                  onSelect={setSelected}
+                  onSelect={(index) => {
+                    if (performance.now() >= suppressSelectionUntil.current) setSelected(index);
+                  }}
                   onHover={setHover}
                   onReady={() => setReady(true)}
                 />
@@ -318,10 +350,30 @@ export default function Experience() {
           </div>
           <div className="project-explorer__controls" role="group" aria-label="Choose a project">
             <button type="button" onClick={() => move(-1)} aria-label="Previous project">
-              ←
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.5"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M21 12H3m6-6-6 6 6 6" />
+              </svg>
             </button>
             <button type="button" onClick={() => move(1)} aria-label="Next project">
-              →
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.5"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M3 12h18m-6-6 6 6-6 6" />
+              </svg>
             </button>
           </div>
         </div>

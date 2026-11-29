@@ -2,6 +2,7 @@
 import '../styles/global.css';
 import '../styles/theme.css';
 import '../styles/redesign.css';
+import '../styles/navigation-motion.css';
 import Icon from '../components/Icon.astro';
 import Pointer from '../components/Pointer.astro';
 interface Props {
@@ -106,6 +107,7 @@ const {
           <summary aria-label="Open navigation">
             <span></span>
             <span></span>
+            <span></span>
           </summary>
           <nav aria-label="Mobile navigation">
             <a href={`${import.meta.env.BASE_URL}#work`}>Work</a>
@@ -120,6 +122,8 @@ const {
       <slot />
     </main>
     <script>
+      import '../scripts/navigation-motion';
+
       const themeButton = document.querySelector<HTMLButtonElement>('.theme-toggle');
       const readTheme = () => {
         try {
@@ -152,12 +156,73 @@ const {
           applyTheme(saved !== 'light');
         }
       });
-      document.querySelectorAll('.mobile-nav a').forEach((link) =>
-        link.addEventListener('click', () => {
-          const menu = link.closest('details');
-          if (menu) menu.open = false;
-        }),
-      );
+      const mobileMenu = document.querySelector<HTMLDetailsElement>('.mobile-nav');
+      const menuToggle = mobileMenu?.querySelector<HTMLElement>('summary');
+      const menuContent = mobileMenu?.querySelector<HTMLElement>('nav');
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+      let menuAnimation: Animation | undefined;
+      let menuExpanded = false;
+
+      const setMenuExpanded = (expanded: boolean) => {
+        if (!mobileMenu || !menuToggle || !menuContent) return;
+
+        const wasOpen = mobileMenu.open;
+        const currentStyle = wasOpen ? getComputedStyle(menuContent) : null;
+        const from = {
+          opacity: currentStyle?.opacity ?? '0',
+          transform:
+            currentStyle?.transform === 'none'
+              ? 'translateY(0)'
+              : (currentStyle?.transform ?? 'translateY(-8px)'),
+        };
+        menuAnimation?.cancel();
+        menuExpanded = expanded;
+        mobileMenu.open = true;
+        mobileMenu.classList.toggle('is-expanded', expanded);
+        menuToggle.setAttribute('aria-label', expanded ? 'Close navigation' : 'Open navigation');
+        if (!expanded && menuContent.contains(document.activeElement)) menuToggle.focus();
+        menuContent.inert = !expanded;
+
+        if (reducedMotion.matches) {
+          mobileMenu.open = expanded;
+          return;
+        }
+
+        menuAnimation = menuContent.animate(
+          [
+            from,
+            expanded
+              ? { opacity: '1', transform: 'translateY(0)' }
+              : { opacity: '0', transform: 'translateY(-8px)' },
+          ],
+          { duration: 320, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' },
+        );
+        menuAnimation.onfinish = () => {
+          mobileMenu.open = expanded;
+          menuAnimation = undefined;
+        };
+      };
+
+      if (mobileMenu && menuToggle && menuContent) {
+        menuToggle.addEventListener('click', (event) => {
+          event.preventDefault();
+          setMenuExpanded(!menuExpanded);
+        });
+        mobileMenu.querySelectorAll('a').forEach((link) => {
+          link.addEventListener('click', () => setMenuExpanded(false));
+        });
+        document.addEventListener('click', (event) => {
+          if (menuExpanded && event.target instanceof Node && !mobileMenu.contains(event.target)) {
+            setMenuExpanded(false);
+          }
+        });
+        document.addEventListener('keydown', (event) => {
+          if (event.key === 'Escape' && menuExpanded) {
+            setMenuExpanded(false);
+            menuToggle.focus();
+          }
+        });
+      }
     </script>
   </body>
 </html>

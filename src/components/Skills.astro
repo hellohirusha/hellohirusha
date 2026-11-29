@@ -255,6 +255,8 @@ const projectTitles = new Map(projects.map((project) => [project.slug, project.t
 </section>
 
 <script>
+  import { createVisibilityTransition } from '../scripts/visibility';
+
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
   document.querySelectorAll<HTMLDetailsElement>('.skill-group').forEach((details) => {
@@ -323,32 +325,21 @@ const projectTitles = new Map(projects.map((project) => [project.slug, project.t
 
   const entries = Array.from(document.querySelectorAll<HTMLDetailsElement>('.skill-group'));
   const more = document.querySelector<HTMLButtonElement>('.skills-more');
-  if (more && entries.length > 3) {
-    entries.slice(3).forEach((entry) => {
-      entry.hidden = true;
-    });
+  const list = document.querySelector<HTMLElement>('#skill-list');
+  if (more && list && entries.length > 3) {
+    const updateVisibility = createVisibilityTransition(list, entries, reducedMotion, () => more);
+    let expanded = false;
+    updateVisibility(new Set(entries.slice(0, 3)));
     more.hidden = false;
     more.addEventListener('click', () => {
-      const remaining = entries.slice(3);
-      remaining.forEach((entry, index) => {
-        entry.hidden = false;
-        if (!reducedMotion.matches)
-          entry.animate(
-            [
-              { opacity: 0, transform: 'translateY(12px)' },
-              { opacity: 1, transform: 'translateY(0)' },
-            ],
-            {
-              duration: 520,
-              delay: Math.min(index, 4) * 110,
-              easing: 'ease-out',
-              fill: 'backwards',
-            },
-          );
-      });
-      more.setAttribute('aria-expanded', 'true');
-      more.hidden = true;
-      remaining[0]?.querySelector<HTMLElement>('summary')?.focus({ preventScroll: true });
+      expanded = !expanded;
+      updateVisibility(new Set(expanded ? entries : entries.slice(0, 3)), true);
+      more.setAttribute('aria-expanded', String(expanded));
+      more.setAttribute(
+        'aria-label',
+        expanded ? 'See fewer project skills' : 'See more project skills',
+      );
+      more.textContent = expanded ? 'See less' : 'See more';
     });
   }
 </script>
