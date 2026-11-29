@@ -1,0 +1,305 @@
+---
+const education = [
+  {
+    kind: 'UNIVERSITY',
+    title: 'BSc (Hons) in Software Engineering',
+    detail: 'Birmingham City University, United Kingdom',
+    date: '2025 \u2013 2026',
+  },
+  {
+    kind: 'HIGHER DIPLOMA',
+    title: 'Professional Higher Diploma in Software Engineering',
+    detail: 'Level 5 · Skills and Education Group Awards (UK Awards)',
+    date: '2024 \u2013 2025',
+    documents: [
+      {
+        label: 'Certificate',
+        url: 'https://verify.skillsandeducationgroup.co.uk/?reference=78284893-01-FR97',
+      },
+      {
+        label: 'Transcript',
+        url: 'https://verify.skillsandeducationgroup.co.uk/?reference=76714211-01-XB8J',
+      },
+    ],
+  },
+  {
+    kind: 'DIPLOMA',
+    title: 'Professional Diploma in Software Engineering',
+    detail: 'Level 4 · Skills and Education Group Awards (UK Awards)',
+    date: '2023 \u2013 2024',
+    documents: [
+      {
+        label: 'Certificate',
+        url: 'https://verify.skillsandeducationgroup.co.uk/?reference=92318765-01-JR2O',
+      },
+      {
+        label: 'Transcript',
+        url: 'https://verify.skillsandeducationgroup.co.uk/?reference=64888033-01-XP7H',
+      },
+    ],
+  },
+  {
+    kind: 'SECONDARY SCHOOL',
+    title: 'Rajapaksha College',
+    detail: 'Weeraketiya, Sri Lanka · Ordinary Level and Advanced Level',
+    date: '2014 \u2013 2022',
+  },
+];
+---
+
+<section class="about-section" id="about" aria-labelledby="about-title">
+  <div class="about-wrap">
+    <div class="about-intro">
+      <div>
+        <p class="eyebrow">
+          <span class="eyebrow-mark"></span> About me
+        </p>
+        <h2 id="about-title">
+          From interface
+          <br />
+          <span>to system.</span>
+        </h2>
+      </div>
+      <div class="about-copy">
+        <p>
+          I'm Hirusha Randombage, a software engineer in Sri Lanka. My education includes the{' '}
+          <span class="degree-title">BSc (Hons) in Software Engineering</span> at Birmingham City
+          University and professional diplomas.
+        </p>
+        <p>
+          I use React, TypeScript, Go and PostgreSQL across projects including Hexari's board
+          analysis, Forge's multiplayer game and Ownstall's commerce platform.
+        </p>
+        <span class="location">
+          <span class="location-dot" aria-hidden="true"></span> BASED IN SRI LANKA
+        </span>
+      </div>
+    </div>
+
+    <div class="education">
+      <div class="education-heading">
+        <div>
+          <p class="eyebrow">
+            <span class="eyebrow-mark"></span> Schools &amp; qualifications
+          </p>
+          <h3>
+            Education<span class="period">.</span>
+          </h3>
+        </div>
+      </div>
+      <div class="education-list">
+        {education.map((item) => (
+          <article class="education-row">
+            <span class="education-kind">{item.kind}</span>
+            <div class="education-name">
+              <h4>{item.title}</h4>
+              <p>{item.detail}</p>
+              {item.documents && (
+                <div class="education-documents" aria-label={`${item.title} documents`}>
+                  {item.documents.map((document) => (
+                    <a
+                      href={document.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`${item.title} ${document.label} (opens in a new tab)`}
+                    >
+                      {document.label}
+                      <svg
+                        viewBox="0 0 16 16"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.5"
+                        aria-hidden="true"
+                      >
+                        <path d="M5 11 11 5M5 5h6v6" />
+                      </svg>
+                    </a>
+                  ))}
+                </div>
+              )}
+            </div>
+            <span class="education-date">{item.date}</span>
+          </article>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .about-section {
+    --about-muted: #55584f;
+    background: var(--paper);
+    color: var(--ink);
+    padding: 0 clamp(1.25rem, 4.8vw, 5rem) clamp(2rem, 4vw, 3rem);
+  }
+  .about-wrap {
+    max-width: 1440px;
+    margin: 0 auto;
+  }
+  .section-meta {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    border-top: 1px solid var(--line);
+    padding-top: 1rem;
+    font: 600 0.66rem/1.4 monospace;
+    letter-spacing: 0.1em;
+  }
+  .about-intro {
+    display: grid;
+    grid-template-columns: 1.25fr 0.75fr;
+    gap: clamp(2rem, 7vw, 8rem);
+    padding: clamp(2rem, 4vw, 4rem) 0 clamp(4rem, 7vw, 7rem);
+  }
+  .eyebrow {
+    margin: 0 0 1.6rem;
+    font: 700 11px/1.4 var(--display);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+  h2,
+  h3,
+  h4,
+  p {
+    margin: 0;
+  }
+  h2 {
+    max-width: 16ch;
+    font: 500 clamp(2.4rem, 4vw, 4rem)/1.05 var(--display, Georgia, serif);
+    letter-spacing: -0.045em;
+  }
+  h2 span {
+    font-weight: 400;
+  }
+  .about-copy {
+    align-self: end;
+    max-width: 33rem;
+  }
+  .about-copy p {
+    max-width: 34ch;
+    font-size: clamp(1.05rem, 1.35vw, 1.35rem);
+    line-height: 1.55;
+  }
+  .degree-title {
+    display: inline-block;
+    max-width: 100%;
+  }
+  .about-copy p + p {
+    margin-top: 1.4rem;
+  }
+  .location {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin-top: 2.2rem;
+    font: 600 0.67rem/1.4 monospace;
+    letter-spacing: 0.08em;
+  }
+  .location-dot {
+    width: 0.55rem;
+    height: 0.55rem;
+    border-radius: 50%;
+    background: #c6472d;
+  }
+  .education-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    gap: 2rem;
+    padding-bottom: 2rem;
+  }
+  .education-heading .eyebrow {
+    margin-bottom: 1rem;
+  }
+  h3 {
+    font: 500 clamp(2.3rem, 3.5vw, 3.5rem)/1.08 var(--display, Georgia, serif);
+    letter-spacing: -0.04em;
+  }
+  .period {
+    color: #c6472d;
+  }
+  .education-heading > p {
+    font-size: 0.88rem;
+    line-height: 1.5;
+  }
+  .education-row {
+    display: grid;
+    grid-template-columns: minmax(10rem, 0.35fr) minmax(0, 1fr) auto;
+    gap: 1.5rem;
+    align-items: start;
+    padding: 1.4rem 0;
+  }
+  .education-kind,
+  .education-date {
+    padding-top: 0.35rem;
+    font: 600 0.7rem/1.4 monospace;
+    letter-spacing: 0.06em;
+  }
+  .education-date {
+    white-space: nowrap;
+    color: var(--about-muted);
+  }
+  .education-name h4 {
+    font-size: clamp(1.1rem, 1.5vw, 1.5rem);
+    line-height: 1.25;
+    font-weight: 500;
+  }
+  .education-name p {
+    margin-top: 0.5rem;
+    font-size: 0.87rem;
+    line-height: 1.45;
+    color: var(--about-muted);
+  }
+  .education-documents {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.25rem;
+    margin-top: 0.75rem;
+  }
+  .education-documents a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-color: var(--line);
+    text-underline-offset: 0.25em;
+    transition:
+      color 0.2s,
+      text-decoration-color 0.2s;
+  }
+  .education-documents a:hover {
+    color: var(--red);
+    text-decoration-color: currentColor;
+  }
+  .education-documents svg {
+    width: 0.85rem;
+    height: 0.85rem;
+  }
+  @media (max-width: 760px) {
+    .section-meta {
+      font-size: 0.57rem;
+    }
+    .about-intro {
+      grid-template-columns: 1fr;
+      gap: 2.5rem;
+    }
+    .about-copy {
+      margin-left: min(12%, 3rem);
+    }
+    .education-heading {
+      align-items: start;
+      flex-direction: column;
+    }
+    .education-row {
+      grid-template-columns: 1fr;
+      gap: 0.75rem;
+    }
+    .education-kind,
+    .education-date {
+      padding: 0;
+    }
+  }
+</style>
