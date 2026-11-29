@@ -1,0 +1,32 @@
+---
+interface Props {
+  visual: string;
+  title: string;
+  category: string;
+  descriptor: string;
+  stack: string[];
+  previewImage?: string;
+  large?: boolean;
+}
+const { visual, title, category, descriptor, previewImage, large = false } = Astro.props;
+---
+
+<div
+  class:list={['project-visual', `visual-${visual}`, { 'visual-large': large }]}
+  aria-hidden="true"
+>
+  {previewImage ? (
+    <img
+      class="project-preview"
+      src={`${import.meta.env.BASE_URL}${previewImage.replace(/^\/+/, '')}`}
+      alt=""
+      loading="lazy"
+    />
+  ) : (
+    <div class="project-preview-fallback">
+      <span>{category}</span>
+      <strong>{title}</strong>
+      <span>{descriptor}</span>
+    </div>
+  )}
+</div>

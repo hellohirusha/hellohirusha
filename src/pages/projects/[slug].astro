@@ -1,0 +1,113 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ProjectVisual from '../../components/ProjectVisual.astro';
+import StackExplorer from '../../components/StackExplorer.tsx';
+import Icon from '../../components/Icon.astro';
+import { projects } from '../../data/projects';
+export function getStaticPaths() {
+  return projects.map((project) => ({ params: { slug: project.slug }, props: { project } }));
+}
+const { project } = Astro.props;
+const index = projects.findIndex((item) => item.slug === project.slug);
+const next = projects[(index + 1) % projects.length];
+---
+
+<BaseLayout title={`${project.title} | Hirusha Randombage`} description={project.description}>
+  <article class="detail section-wrap">
+    <a class="back-link" href={`${import.meta.env.BASE_URL}#work`}>
+      Back to all work
+    </a>
+    <div class="detail-heading">
+      <div>
+        <p class="eyebrow">
+          <span class="eyebrow-mark"></span> {project.category} / {project.descriptor}
+        </p>
+        <h1>
+          {project.title}
+          <span class="title-dot">.</span>
+        </h1>
+      </div>
+      <span class="detail-number">
+        {project.number} / {String(projects.length).padStart(2, '0')}
+      </span>
+    </div>
+    <p class="detail-lead">{project.description}</p>
+    <div class="detail-body detail-body--with-visual">
+      {project.previewKind === 'screenshot' ? (
+        <StackExplorer project={project} client:visible />
+      ) : (
+        <ProjectVisual
+          visual={project.visual}
+          title={project.title}
+          category={project.category}
+          descriptor={project.descriptor}
+          stack={project.stack}
+          previewImage={project.previewImage}
+          large
+        />
+      )}
+      <div>
+        <p class="eyebrow">
+          <span class="eyebrow-mark"></span> THE PROJECT
+        </p>
+        <h2>
+          Project details<span class="title-dot">.</span>
+        </h2>
+        <p class="detail-copy">{project.details}</p>
+        <ul class="detail-highlights">
+          {project.highlights.map((highlight) => (
+            <li>{highlight}</li>
+          ))}
+        </ul>
+        <div class="detail-stack">
+          <span>BUILT WITH</span>
+          <div>
+            {project.stack.map((item) => (
+              <span>{item}</span>
+            ))}
+          </div>
+        </div>
+        <div class="detail-actions">
+          <a
+            class="button button-dark"
+            href={project.repositoryUrl}
+            target="_blank"
+            rel="noreferrer"
+          >
+            <Icon name="github" />
+            View GitHub repository
+          </a>
+          {project.liveUrl && (
+            <a class="live-link" href={project.liveUrl} target="_blank" rel="noreferrer">
+              <Icon name="globe" />
+              Visit live website
+            </a>
+          )}
+        </div>
+      </div>
+    </div>
+    <a class="next-project" href={`${import.meta.env.BASE_URL}projects/${next.slug}/`}>
+      <span>NEXT PROJECT</span>
+      <strong>{next.title}</strong>
+      <span class="circle-arrow" aria-hidden="true">
+        <svg
+          viewBox="0 0 24 24"
+          width="20"
+          height="20"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.7"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          focusable="false"
+        >
+          <path d="M3 12h18m-6-6 6 6-6 6" />
+        </svg>
+      </span>
+    </a>
+  </article>
+  <footer class="detail-footer">
+    <span>© {new Date().getFullYear()} HIRUSHA RANDOMBAGE</span>
+    <a href={`${import.meta.env.BASE_URL}#contact`}>GET IN TOUCH</a>
+  </footer>
+</BaseLayout>

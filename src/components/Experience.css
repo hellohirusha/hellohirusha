@@ -1,0 +1,131 @@
+.project-explorer {
+  width: 100%;
+  color: var(--ink);
+}
+.project-explorer__stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1.4;
+  min-height: 300px;
+  isolation: isolate;
+}
+.project-explorer__stage.is-hovering {
+  cursor: pointer;
+}
+.project-explorer__canvas {
+  position: absolute !important;
+  inset: 0;
+  width: 100% !important;
+  height: 100% !important;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+.project-explorer__canvas.is-ready {
+  opacity: 1;
+}
+.project-explorer__fallback {
+  position: absolute;
+  top: 7%;
+  left: 50%;
+  height: 86%;
+  width: auto;
+  max-width: 84%;
+  aspect-ratio: 1;
+  transform: translateX(-50%);
+  transition: opacity 0.3s ease;
+}
+.project-explorer__fallback.is-hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+.project-explorer__fallback img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.project-explorer__info {
+  padding: 0 3px;
+}
+.project-explorer__heading {
+  display: flex;
+  justify-content: space-between;
+  gap: 18px;
+  align-items: center;
+}
+.project-explorer__heading h2 {
+  margin: 6px 0 0;
+  font: 600 clamp(1.7rem, 2.6vw, 2.5rem)/1.1 var(--display, sans-serif);
+  letter-spacing: -0.05em;
+}
+.project-explorer__category {
+  display: block;
+  color: var(--ink);
+  font: 700 0.68rem/1.35 var(--display, sans-serif);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.project-explorer__controls {
+  flex: none;
+  display: flex;
+  gap: 7px;
+}
+.project-explorer__controls button {
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  width: 42px;
+  height: 42px;
+  background: transparent;
+  color: inherit;
+  font: 20px/1 sans-serif;
+  cursor: pointer;
+  transition:
+    color 0.2s,
+    background 0.2s,
+    border-color 0.2s;
+}
+.project-explorer__controls button:hover {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--paper);
+}
+.project-explorer__controls button:focus-visible,
+.project-explorer__link:focus-visible {
+  outline: 2px solid var(--red);
+  outline-offset: 4px;
+}
+.project-explorer__info p {
+  max-width: 36rem;
+  margin: 12px 0;
+  font-size: 0.95rem;
+  line-height: 1.55;
+}
+.project-explorer__link {
+  display: inline-block;
+  font-size: 0.85rem;
+  font-weight: 700;
+  padding: 7px 0;
+  border-bottom: 1px solid currentColor;
+}
+.project-explorer__link:hover {
+  color: var(--red);
+}
+@media (max-width: 600px) {
+  .project-explorer__stage {
+    min-height: 260px;
+    aspect-ratio: 1.2;
+  }
+  .project-explorer__controls button {
+    width: 40px;
+    height: 40px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .project-explorer__canvas,
+  .project-explorer__fallback,
+  .project-explorer__controls button {
+    transition: none;
+  }
+}

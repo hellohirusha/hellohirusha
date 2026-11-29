@@ -1,0 +1,93 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Verify on Node.js ${{ matrix.node }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node: ['22.23.4', '26.3.0']
+    steps:
+      - name: Check out source
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Set up Node.js
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: ${{ matrix.node }}
+          cache: npm
+      - name: Install dependencies
+        run: npm ci
+      - name: Check formatting
+        run: npm run format:check
+      - name: Lint
+        run: npm run lint
+      - name: Test
+        run: npm test
+      - name: Check and build
+        run: npm run build
+
+  deployment-eligibility:
+    name: Check production deployment eligibility
+    needs: verify
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: read
+    outputs:
+      eligible: ${{ steps.check.outputs.eligible }}
+    steps:
+      - name: Check for a merged pull request at this commit
+        id: check
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          current_main() {
+            gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq .object.sha
+          }
+          if [ "$(current_main)" != "$GITHUB_SHA" ]; then
+            echo "eligible=false" >> "$GITHUB_OUTPUT"
+            echo "The verified commit is no longer the tip of main."
+            exit 0
+          fi
+          for attempt in 1 2 3 4 5; do
+            pull_requests="$(gh api --paginate --slurp "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA/pulls?per_page=100")"
+            jq -e 'type == "array" and all(.[]; type == "array")' <<< "$pull_requests" > /dev/null
+            if jq -e --arg sha "$GITHUB_SHA" 'any(.[][]; .merged_at != null and .base.ref == "main" and .merge_commit_sha == $sha)' <<< "$pull_requests" > /dev/null; then
+              if [ "$(current_main)" = "$GITHUB_SHA" ]; then
+                echo "eligible=true" >> "$GITHUB_OUTPUT"
+              else
+                echo "eligible=false" >> "$GITHUB_OUTPUT"
+                echo "Main moved while checking the pull request."
+              fi
+              exit 0
+            fi
+            if [ "$attempt" -lt 5 ]; then sleep 3; fi
+          done
+          echo "eligible=false" >> "$GITHUB_OUTPUT"
+          echo "No merged pull request targeting main has this commit as its merge commit."
+
+  deploy:
+    name: Deploy production
+    needs: [verify, deployment-eligibility]
+    if: needs.deployment-eligibility.outputs.eligible == 'true'
+    permissions:
+      contents: read
+      deployments: write
+    uses: ./.github/workflows/cd.yml
+    secrets:
+      VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+      VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+      VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}

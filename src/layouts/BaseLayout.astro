@@ -1,0 +1,163 @@
+---
+import '../styles/global.css';
+import '../styles/theme.css';
+import '../styles/redesign.css';
+import Icon from '../components/Icon.astro';
+import Pointer from '../components/Pointer.astro';
+interface Props {
+  title?: string;
+  description?: string;
+}
+const {
+  title = 'Hirusha Randombage',
+  description = 'Software engineering projects, skills and education of Hirusha Randombage.',
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <script is:inline>
+      (() => {
+        let saved;
+        try {
+          saved = localStorage.getItem('hirusha-theme');
+        } catch {
+          saved = null;
+        }
+        const dark = saved !== 'light';
+        document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+      })();
+    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#191c1a" />
+    <meta name="description" content={description} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href={`${import.meta.env.BASE_URL}brand/hirusha-mark.svg`}
+    />
+    <title>{title}</title>
+  </head>
+  <body id="top">
+    <Pointer />
+    <a class="skip-link" href="#main">
+      Skip to content
+    </a>
+    <header class="site-header">
+      <a class="wordmark" href="https://hirusha.space/" aria-label="Hirusha Randombage, home">
+        <img
+          src={`${import.meta.env.BASE_URL}brand/hirusha-mark.svg`}
+          width="32"
+          height="32"
+          alt=""
+        />
+        <span>
+          HIRUSHA
+          <br />
+          <small>RANDOMBAGE</small>
+        </span>
+      </a>
+      <div class="header-actions">
+        <nav class="desktop-nav" aria-label="Main navigation">
+          <a href={`${import.meta.env.BASE_URL}#work`}>Work</a>
+          <a href={`${import.meta.env.BASE_URL}#about`}>About</a>
+          <a href={`${import.meta.env.BASE_URL}#skills`}>Skills</a>
+          <a class="nav-contact" href="mailto:radombage.hirusha@gmail.com">
+            <Icon name="mail" />
+            Get in touch
+          </a>
+        </nav>
+        <button
+          class="theme-toggle"
+          type="button"
+          aria-label="Dark mode"
+          aria-pressed="false"
+          title="Toggle dark mode"
+        >
+          <svg
+            class="theme-icon-sun"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.5"
+            aria-hidden="true"
+          >
+            <circle cx="12" cy="12" r="3.5" />
+            <path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.93 4.93 6.7 6.7m10.6 10.6 1.77 1.77m0-14.14L17.3 6.7M6.7 17.3l-1.77 1.77" />
+          </svg>
+          <svg
+            class="theme-icon-moon"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.5"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M19.6 15.2A8.5 8.5 0 0 1 8.8 4.4 8.5 8.5 0 1 0 19.6 15.2Z" />
+          </svg>
+        </button>
+        <details class="mobile-nav">
+          <summary aria-label="Open navigation">
+            <span></span>
+            <span></span>
+          </summary>
+          <nav aria-label="Mobile navigation">
+            <a href={`${import.meta.env.BASE_URL}#work`}>Work</a>
+            <a href={`${import.meta.env.BASE_URL}#about`}>About</a>
+            <a href={`${import.meta.env.BASE_URL}#skills`}>Skills</a>
+            <a href="mailto:radombage.hirusha@gmail.com">Get in touch</a>
+          </nav>
+        </details>
+      </div>
+    </header>
+    <main id="main">
+      <slot />
+    </main>
+    <script>
+      const themeButton = document.querySelector<HTMLButtonElement>('.theme-toggle');
+      const readTheme = () => {
+        try {
+          return localStorage.getItem('hirusha-theme');
+        } catch {
+          return null;
+        }
+      };
+      const applyTheme = (dark: boolean) => {
+        document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+        themeButton?.setAttribute('aria-pressed', String(dark));
+        document
+          .querySelector('meta[name="theme-color"]')
+          ?.setAttribute('content', dark ? '#191c1a' : '#f1ede3');
+      };
+      applyTheme(document.documentElement.dataset.theme === 'dark');
+      themeButton?.addEventListener('click', () => {
+        const dark = document.documentElement.dataset.theme !== 'dark';
+        try {
+          localStorage.setItem('hirusha-theme', dark ? 'dark' : 'light');
+        } catch {
+          applyTheme(dark);
+          return;
+        }
+        applyTheme(dark);
+      });
+      window.addEventListener('storage', (event) => {
+        if (event.key === 'hirusha-theme') {
+          const saved = readTheme();
+          applyTheme(saved !== 'light');
+        }
+      });
+      document.querySelectorAll('.mobile-nav a').forEach((link) =>
+        link.addEventListener('click', () => {
+          const menu = link.closest('details');
+          if (menu) menu.open = false;
+        }),
+      );
+    </script>
+  </body>
+</html>
