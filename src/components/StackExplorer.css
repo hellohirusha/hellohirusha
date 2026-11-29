@@ -1,0 +1,58 @@
+.stack-explorer {
+  min-width: 0;
+  color: var(--ink);
+}
+.stack-explorer__stage {
+  position: relative;
+  width: min(100%, 560px);
+  aspect-ratio: 1.5;
+  isolation: isolate;
+  cursor: grab;
+  touch-action: pan-y;
+}
+.stack-explorer__stage.is-dragging {
+  cursor: grabbing;
+}
+.stack-explorer__canvas {
+  position: absolute !important;
+  inset: 0;
+  width: 100% !important;
+  height: 100% !important;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+.stack-explorer__canvas.is-ready {
+  opacity: 1;
+}
+.stack-explorer__fallback {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: auto;
+  height: 80%;
+  max-width: 80%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  object-position: center;
+  transform: translate(-50%, -50%);
+  transition: opacity 0.3s ease;
+}
+.stack-explorer__fallback.is-hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+.stack-explorer__stage:focus-visible {
+  outline: 2px solid var(--red);
+  outline-offset: 4px;
+}
+@media (max-width: 760px) {
+  .stack-explorer__stage {
+    aspect-ratio: 1.25;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .stack-explorer__canvas,
+  .stack-explorer__fallback {
+    transition: none;
+  }
+}
