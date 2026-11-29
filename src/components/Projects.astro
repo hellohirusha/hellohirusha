@@ -108,30 +108,41 @@ const categories = [...new Set(projects.map((project) => project.category))];
   </button>
 </section>
 <script>
+  import { createVisibilityTransition } from '../scripts/visibility';
+
   const buttons = document.querySelectorAll<HTMLButtonElement>('[data-filter]');
   const cards = Array.from(document.querySelectorAll<HTMLElement>('.project-card'));
   const status = document.querySelector<HTMLElement>('.filter-status');
   const more = document.querySelector<HTMLButtonElement>('.projects-more');
+  const grid = document.querySelector<HTMLElement>('#project-grid');
   const mobile = window.matchMedia('(max-width: 700px)');
   const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const activeFilter = () => document.querySelector<HTMLButtonElement>('[data-filter].active');
+  const transitionCards = grid
+    ? createVisibilityTransition(grid, cards, motion, () =>
+        more && !more.hidden ? more : activeFilter(),
+      )
+    : null;
   let filter = 'All';
   let expanded = false;
+  let previousScrollY: number | null = null;
+  let returnFrame = 0;
 
   const updateCards = (animate = false) => {
     const matching = cards.filter((card) => filter === 'All' || card.dataset.category === filter);
     const pageSize = mobile.matches ? 3 : 9;
     const limit = expanded ? matching.length : Math.min(pageSize, matching.length);
     const visible = new Set(matching.slice(0, limit));
-    const revealed: HTMLElement[] = [];
-    cards.forEach((card) => {
-      const wasHidden = card.hidden;
-      card.hidden = !visible.has(card);
-      if (animate && wasHidden && !card.hidden) revealed.push(card);
-    });
     if (more) {
-      more.hidden = expanded || matching.length <= limit;
+      const hideMore = matching.length <= pageSize;
+      if (hideMore && document.activeElement === more)
+        activeFilter()?.focus({ preventScroll: true });
+      more.hidden = hideMore;
       more.setAttribute('aria-expanded', String(expanded));
+      more.setAttribute('aria-label', expanded ? 'See fewer projects' : 'See more projects');
+      more.textContent = expanded ? 'See less' : 'See more';
     }
+    transitionCards?.(visible, animate);
     if (status) {
       const label = filter === 'All' ? '' : `${filter} `;
       status.textContent =
@@ -139,24 +150,17 @@ const categories = [...new Set(projects.map((project) => project.category))];
           ? `Showing ${limit} of ${matching.length} ${label}projects`
           : `Showing ${filter === 'All' ? 'all ' : ''}${matching.length} ${label}project${matching.length === 1 ? '' : 's'}`;
     }
-    if (animate && !motion.matches) {
-      revealed.forEach((card, index) =>
-        card.animate(
-          [
-            { opacity: 0, transform: 'translateY(12px)' },
-            { opacity: 1, transform: 'translateY(0)' },
-          ],
-          { duration: 520, delay: Math.min(index, 4) * 110, easing: 'ease-out', fill: 'backwards' },
-        ),
-      );
-    }
-    if (animate) revealed[0]?.querySelector<HTMLAnchorElement>('a')?.focus({ preventScroll: true });
   };
 
   buttons.forEach((button) =>
     button.addEventListener('click', () => {
       const nextFilter = button.dataset.filter || 'All';
-      if (filter !== nextFilter) expanded = false;
+      if (filter !== nextFilter) {
+        cancelAnimationFrame(returnFrame);
+        returnFrame = 0;
+        previousScrollY = null;
+        expanded = false;
+      }
       filter = nextFilter;
       buttons.forEach((item) => {
         const selected = item === button;
@@ -167,10 +171,54 @@ const categories = [...new Set(projects.map((project) => project.category))];
     }),
   );
   more?.addEventListener('click', () => {
-    expanded = true;
-    updateCards(true);
+    if (returnFrame) return;
+    if (!expanded) {
+      previousScrollY = window.scrollY;
+      expanded = true;
+      updateCards(true);
+      return;
+    }
+
+    expanded = false;
+    const destination = previousScrollY ?? window.scrollY;
+    previousScrollY = null;
+    const start = window.scrollY;
+    if (motion.matches || Math.abs(start - destination) < 1) {
+      window.scrollTo({ top: destination, behavior: 'instant' });
+      updateCards(true);
+      return;
+    }
+
+    let startedAt: number | undefined;
+    const returnToPreviousPosition = (time: number) => {
+      startedAt ??= time;
+      const progress = Math.min((time - startedAt) / 500, 1);
+      const eased = 1 - (1 - progress) ** 3;
+      window.scrollTo({ top: start + (destination - start) * eased, behavior: 'instant' });
+      if (progress < 1) {
+        returnFrame = requestAnimationFrame(returnToPreviousPosition);
+      } else {
+        returnFrame = 0;
+        updateCards(true);
+      }
+    };
+    returnFrame = requestAnimationFrame(returnToPreviousPosition);
   });
-  mobile.addEventListener('change', () => updateCards());
+  const cancelReturn = () => {
+    if (!returnFrame) return;
+    cancelAnimationFrame(returnFrame);
+    returnFrame = 0;
+    updateCards(true);
+  };
+  window.addEventListener('wheel', cancelReturn, { passive: true });
+  window.addEventListener('touchstart', cancelReturn, { passive: true });
+  window.addEventListener('pointerdown', cancelReturn, { passive: true });
+  window.addEventListener('keydown', cancelReturn);
+  mobile.addEventListener('change', () => {
+    cancelReturn();
+    previousScrollY = null;
+    updateCards();
+  });
   updateCards();
   document.querySelectorAll<HTMLElement>('.project-card-link').forEach((card) => {
     const visual = card.querySelector<HTMLElement>('.project-visual');
