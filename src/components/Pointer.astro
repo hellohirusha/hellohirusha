@@ -1,7 +1,8 @@
 <div class="site-pointer" aria-hidden="true">
   <div class="site-pointer__shape">
     <svg viewBox="0 0 22 22" width="22" height="22" focusable="false" aria-hidden="true">
-      <circle cx="11" cy="11" r="9" />
+      <circle class="site-pointer__outline" cx="11" cy="11" r="9" />
+      <circle class="site-pointer__highlight" cx="11" cy="11" r="9" />
     </svg>
   </div>
 </div>
@@ -17,7 +18,6 @@
     height: 22px;
     pointer-events: none;
     visibility: hidden;
-    mix-blend-mode: difference;
     will-change: transform;
   }
   .site-pointer.is-visible {
@@ -30,8 +30,14 @@
   }
   .site-pointer circle {
     fill: none;
+  }
+  .site-pointer__outline {
+    stroke: #202321;
+    stroke-width: 3;
+  }
+  .site-pointer__highlight {
     stroke: #f1ede3;
-    stroke-width: 1;
+    stroke-width: 1.5;
   }
   .site-pointer.is-interactive {
     --pointer-scale: 1.2;
@@ -56,7 +62,6 @@
     '(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) and (forced-colors: none)',
   );
   let previousTarget: EventTarget | null = null;
-  let isNativeTarget = false;
   let isInteractive = false;
 
   function hidePointer() {
@@ -79,17 +84,6 @@
             'a, button, summary, [role="button"], label, .project-explorer__stage, .stack-explorer__stage',
           ),
         );
-        isNativeTarget =
-          Boolean(
-            event.target.closest(
-              'input, textarea, select, [contenteditable]:not([contenteditable="false"]), [role="textbox"]',
-            ),
-          ) ||
-          (!isInteractive && Boolean(event.target.closest('p, h1, h2, h3, h4, h5, h6')));
-      }
-      if (isNativeTarget) {
-        hidePointer();
-        return;
       }
       document.documentElement.classList.add('has-site-pointer');
       pointer.classList.add('is-visible');
