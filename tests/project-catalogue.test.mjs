@@ -10,6 +10,8 @@ const knownProjects = new Map([
   ['forge', 'https://github.com/hellohirusha/hexari'],
   ['hexari', 'https://github.com/hellohirusha/hexari'],
   ['ownstall', 'https://github.com/hellohirusha/ownstall'],
+  ['solemate', 'https://github.com/hellohirusha/solemate'],
+  ['smart-city-360', 'https://github.com/hellohirusha/smart-city-360'],
   ['docket', 'https://github.com/hellohirusha/docket'],
   ['globaltrade-logistics', 'https://github.com/hellohirusha/globaltrade-logistics'],
   ['techmart', 'https://github.com/hellohirusha/techmart'],
@@ -31,8 +33,23 @@ test('catalogue contains the requested projects and repository links', () => {
     assert.equal(bySlug.get(slug).repositoryUrl, repositoryUrl, `${slug} repository`);
   }
   assert.deepEqual(
-    projects.slice(0, 3).map((project) => project.slug),
-    ['forge', 'hexari', 'ownstall'],
+    projects.map((project) => project.slug),
+    [
+      'forge',
+      'hexari',
+      'ownstall',
+      'solemate',
+      'smart-city-360',
+      'docket',
+      'globaltrade-logistics',
+      'techmart',
+      'personal-portfolio',
+      'microstores-mobile',
+    ],
+  );
+  assert.deepEqual(
+    projects.map((project) => project.number),
+    projects.map((_, index) => String(index + 1).padStart(2, '0')),
   );
 });
 
