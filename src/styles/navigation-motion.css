@@ -1,0 +1,17 @@
+@media (prefers-reduced-motion: no-preference) {
+  body {
+    animation: page-enter 360ms ease both;
+    transition: opacity 260ms ease;
+  }
+
+  html.page-leaving body {
+    animation: none;
+    opacity: 0;
+  }
+
+  @keyframes page-enter {
+    from {
+      opacity: 0;
+    }
+  }
+}
