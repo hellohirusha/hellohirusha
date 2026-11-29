@@ -1,0 +1,171 @@
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: clamp(1.2rem, 3vw, 3rem);
+}
+.theme-toggle {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  color: inherit;
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  cursor: pointer;
+  transition:
+    background 0.2s,
+    color 0.2s,
+    border-color 0.2s;
+}
+.theme-toggle:hover {
+  background: var(--ink);
+  color: var(--paper);
+  border-color: var(--ink);
+}
+.theme-toggle svg {
+  width: 21px;
+  height: 21px;
+}
+.theme-icon-moon {
+  transform: translate(0.6px, -0.6px);
+}
+.theme-icon-sun,
+html[data-theme='dark'] .theme-icon-moon {
+  display: none;
+}
+html[data-theme='dark'] .theme-icon-sun {
+  display: block;
+}
+
+html[data-theme='dark'] {
+  color-scheme: dark;
+  --paper: #191c1a;
+  --ink: #f1ede3;
+  --line: #555b52;
+  --red: #ec8065;
+  --olive: #aeb399;
+  color: var(--ink);
+  background: var(--paper);
+}
+html[data-theme='dark'] .wordmark img {
+  background: #f1ede3;
+  padding: 3px;
+}
+html[data-theme='dark'] .hero-location,
+html[data-theme='dark'] .section-intro span,
+html[data-theme='dark'] .project-meta,
+html[data-theme='dark'] .work-toolbar p span {
+  color: #b8bcb0;
+}
+html[data-theme='dark'] .project-description,
+html[data-theme='dark'] .filters button {
+  color: #d3d4c9;
+}
+html[data-theme='dark'] .filters button:hover {
+  color: #f09982;
+}
+html[data-theme='dark'] .filters button.active {
+  color: #191c1a;
+}
+html[data-theme='dark'] .project-tags span,
+html[data-theme='dark'] .detail-stack div span {
+  border-color: #696f65;
+}
+html[data-theme='dark'] .button-dark:hover {
+  background: #b83b26;
+  border-color: #b83b26;
+  color: #fff;
+}
+html[data-theme='dark'] .project-end {
+  background: #343b32;
+}
+html[data-theme='dark'] .ticker,
+html[data-theme='dark'] .detail-footer {
+  background: #30362f;
+  color: #f1ede3;
+}
+html[data-theme='dark'] .project-visual {
+  color: #202321;
+}
+html[data-theme='dark'] .experience {
+  color: #f1ede3;
+}
+html[data-theme='dark'] .experience__index {
+  color: #202321;
+}
+html[data-theme='dark'] .experience__controls button {
+  color: #f1ede3;
+  border-color: #aeb2a6;
+}
+html[data-theme='dark'] .experience__controls button:hover:not(:disabled),
+html[data-theme='dark'] .experience__controls button:focus-visible {
+  color: #191c1a;
+  background: #f1ede3;
+  border-color: #f1ede3;
+}
+
+html[data-theme='dark'] .about-section {
+  --about-muted: #c3c7bb;
+  background: #191c1a;
+  color: #f1ede3;
+}
+html[data-theme='dark'] .skills-section {
+  --skill-muted: #c3c7bb;
+  background: #191c1a;
+  color: #f1ede3;
+}
+html[data-theme='dark'] .about-section .section-meta,
+html[data-theme='dark'] .skills-section .section-meta,
+html[data-theme='dark'] .education-list,
+html[data-theme='dark'] .skill-list {
+  border-color: #747a6f;
+}
+html[data-theme='dark'] .education-row,
+html[data-theme='dark'] .skill-group {
+  border-color: #596056;
+}
+html[data-theme='dark'] .education-name p,
+html[data-theme='dark'] .group-content p {
+  color: #c3c7bb;
+}
+html[data-theme='dark'] .group-content li {
+  border-color: #757b6f;
+}
+html[data-theme='dark'] .group-control {
+  border-color: #aeb2a6;
+}
+html[data-theme='dark'] details[open] .group-control {
+  color: #191c1a;
+  background: #f1ede3;
+  border-color: #f1ede3;
+}
+html[data-theme='dark'] .period {
+  color: #ec8065;
+}
+html[data-theme='dark'] .contact-section {
+  background: #111412;
+}
+html[data-theme='dark'] .skip-link {
+  background: #f1ede3;
+  color: #191c1a;
+}
+html[data-theme='dark'] :focus-visible {
+  outline-color: #ec8065;
+}
+
+@media (max-width: 700px) {
+  .header-actions {
+    gap: 12px;
+  }
+  .theme-toggle {
+    width: 40px;
+    height: 40px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .theme-toggle {
+    transition: none;
+  }
+}
