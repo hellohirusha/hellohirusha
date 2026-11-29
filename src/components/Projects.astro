@@ -130,7 +130,7 @@ const categories = [...new Set(projects.map((project) => project.category))];
 
   const updateCards = (animate = false) => {
     const matching = cards.filter((card) => filter === 'All' || card.dataset.category === filter);
-    const pageSize = mobile.matches ? 3 : 9;
+    const pageSize = mobile.matches ? 3 : 6;
     const limit = expanded ? matching.length : Math.min(pageSize, matching.length);
     const visible = new Set(matching.slice(0, limit));
     if (more) {
