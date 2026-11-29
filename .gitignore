@@ -1,0 +1,29 @@
+# Dependencies and generated output
+node_modules/
+dist/
+.astro/
+.vite/
+coverage/
+*.tsbuildinfo
+
+# Local environment and deployment settings
+.env
+.env.*
+!.env.example
+!.env.*.example
+.vercel/
+.netlify/
+
+# Logs
+*.log
+npm-debug.log*
+
+# Editor and operating system files
+.idea/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+!.vscode/launch.json
+!.vscode/tasks.json
+.DS_Store
+Thumbs.db
