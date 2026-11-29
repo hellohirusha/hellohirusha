@@ -8,6 +8,7 @@
   aspect-ratio: 1.4;
   min-height: 300px;
   isolation: isolate;
+  touch-action: pan-y pinch-zoom;
 }
 .project-explorer__stage.is-hovering {
   cursor: pointer;
@@ -18,7 +19,11 @@
   width: 100% !important;
   height: 100% !important;
   opacity: 0;
+  touch-action: pan-y pinch-zoom !important;
   transition: opacity 0.3s ease;
+}
+.project-explorer__canvas canvas {
+  touch-action: pan-y pinch-zoom;
 }
 .project-explorer__canvas.is-ready {
   opacity: 1;
@@ -77,6 +82,7 @@
   border-radius: 50%;
   width: 42px;
   height: 42px;
+  padding: 0;
   background: transparent;
   color: inherit;
   font: 20px/1 sans-serif;
@@ -85,6 +91,11 @@
     color 0.2s,
     background 0.2s,
     border-color 0.2s;
+}
+.project-explorer__controls svg {
+  display: block;
+  width: 20px;
+  height: 20px;
 }
 .project-explorer__controls button:hover {
   background: var(--ink);

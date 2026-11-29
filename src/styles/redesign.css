@@ -132,11 +132,14 @@ html[data-theme='dark'] .filter-status {
 }
 .project-grid {
   grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-auto-rows: max-content;
+  align-content: start;
   gap: 24px;
   padding-top: 18px;
 }
 .projects-more {
   display: block;
+  overflow-anchor: none;
   margin: 24px auto 0;
   padding: 8px 0;
   border: 0;
@@ -455,9 +458,18 @@ html[data-theme='dark'] .repository-link:hover span:first-child {
   .project-content {
     padding: 12px 17px 19px;
   }
+  .project-links .live-link,
+  .project-links .details-link {
+    padding-inline: 16px;
+  }
   .project-grid {
     grid-template-columns: 1fr;
     gap: 20px;
+  }
+}
+@media (max-width: 440px) {
+  .project-links {
+    grid-template-columns: 1fr;
   }
 }
 @media (max-width: 700px) {
